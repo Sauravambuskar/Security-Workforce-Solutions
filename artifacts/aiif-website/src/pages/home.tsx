@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ArrowDown, Cctv, GraduationCap, Handshake, Plus, Search, ShieldCheck, Users, Wallet, Eye } from "lucide-react";
+import { ArrowDown, Cctv, CheckCircle2, ClipboardCheck, GraduationCap, Plus, RadioTower, Search, ShieldCheck, UserCheck, Users, Wallet } from "lucide-react";
 import { CTA, CtaBand, Reveal, useSeo } from "@/components/site";
 import { images, industries, org, organizationSchema, pages, services, servicesSchema, type ServiceId } from "@/data/site";
 
@@ -20,10 +20,18 @@ const method = [
   "Supervise performance and maintain workforce continuity.",
 ];
 
-const values = [
-  { icon: ShieldCheck, title: "Our Mission", text: "Provide dependable security and workforce services through trained people, clear systems and active supervision." },
-  { icon: Eye, title: "Our Vision", text: "Be the most trusted integrated security and workforce partner for organisations across India." },
-  { icon: Handshake, title: "Our Values", text: "Discipline · Integrity · Alertness · Accountability · Partnership" },
+const proofPoints = [
+  { icon: ClipboardCheck, title: "Site-specific planning", text: "Every assignment starts with the premises, movement, risks, shifts and responsibilities." },
+  { icon: UserCheck, title: "Briefed for the post", text: "Personnel are selected and prepared around the role they will perform, not a generic deployment." },
+  { icon: RadioTower, title: "Clear escalation", text: "Defined reporting lines connect every post, supervisor and client point of contact." },
+  { icon: CheckCircle2, title: "Continuity built in", text: "Attendance, supervision and replacement support help keep day-to-day operations covered." },
+];
+
+const proofStats = [
+  { value: `${services.length}`, label: "Integrated services" },
+  { value: `${industries.length}`, label: "Operating environments" },
+  { value: "24/7", label: "Operational support" },
+  { value: "One", label: "Accountable partner" },
 ];
 
 export default function Home() {
@@ -49,6 +57,17 @@ export default function Home() {
             </a>
           </div>
         </div>
+      </section>
+
+      <section aria-label="AIIF at a glance" className="border-b border-white/10 bg-navy-deep text-white">
+        <dl className="mx-auto grid max-w-[1530px] grid-cols-2 px-5 sm:px-8 lg:grid-cols-4 lg:px-12">
+          {proofStats.map((stat, index) => (
+            <div key={stat.label} className={`flex min-h-32 flex-col justify-center border-white/15 py-6 sm:min-h-36 ${index % 2 === 0 ? "border-r pr-5" : "pl-5"} lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0`}>
+              <dt className="order-2 mt-2 text-sm leading-5 text-white/60">{stat.label}</dt>
+              <dd className="order-1 text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section id="about-aiif" className="bg-[#f3f4f5] py-16 md:py-24">
@@ -134,19 +153,33 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-[#f3f4f5] py-16 md:py-24">
-        <div className="mx-auto max-w-[1530px] px-5 sm:px-8 lg:px-12">
-          <Reveal><p className="section-label">What We Stand For</p></Reveal>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {values.map((value, index) => (
-              <Reveal key={value.title} delay={0.05 * index} className="h-full">
-                <article className="h-full min-h-72 bg-white p-8">
-                  <value.icon aria-hidden="true" className="ml-auto h-14 w-14 stroke-[1.4] text-navy" />
-                  <h3 className="mt-10 text-2xl font-semibold text-navy-deep">{value.title}</h3>
-                  <p className="mt-4 leading-6 text-slate-600">{value.text}</p>
-                </article>
-              </Reveal>
-            ))}
+      <section id="why-aiif" className="overflow-hidden bg-navy-deep text-white">
+        <div className="mx-auto grid max-w-[1530px] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          <Reveal className="relative min-h-[430px] lg:min-h-[760px]">
+            <img src={images.tacticalGuards} alt="AIIF security personnel ready for an operational briefing" width="1599" height="1066" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(38,57,77,.05),rgba(38,57,77,.5))]" />
+            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10 lg:p-12">
+              <p className="max-w-lg border-l-2 border-blue-300 pl-5 text-xl font-medium leading-8 text-white">Protection works best when the people on site and the systems behind them operate as one team.</p>
+            </div>
+          </Reveal>
+          <div className="px-5 py-16 sm:px-8 md:py-20 lg:px-14 lg:py-24">
+            <Reveal><p className="section-label section-kicker-light">Why AIIF</p></Reveal>
+            <Reveal delay={0.03}>
+              <h2 className="mt-8 max-w-2xl text-4xl font-semibold leading-tight md:text-5xl">Built for the realities of an active site.</h2>
+              <p className="mt-5 max-w-2xl text-lg leading-7 text-white/65">AIIF connects planning, deployment and supervision so each service has a clear purpose and an accountable owner.</p>
+            </Reveal>
+            <div className="mt-10 grid border-l border-t border-white/15 sm:grid-cols-2">
+              {proofPoints.map((point, index) => (
+                <Reveal key={point.title} delay={0.035 * index} className="h-full">
+                  <article className="h-full min-h-56 border-b border-r border-white/15 p-6 sm:p-7">
+                    <point.icon aria-hidden="true" className="h-8 w-8 stroke-[1.5] text-blue-300" />
+                    <h3 className="mt-8 text-xl font-semibold">{point.title}</h3>
+                    <p className="mt-3 text-sm leading-6 text-white/60">{point.text}</p>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+            <div className="mt-9"><CTA href="/about" variant="light" testId="button-home-why-aiif">How AIIF Works</CTA></div>
           </div>
         </div>
       </section>
