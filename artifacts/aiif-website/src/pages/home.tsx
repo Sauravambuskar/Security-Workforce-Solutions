@@ -1,7 +1,11 @@
 import { Link } from "wouter";
-import { ArrowDown, Cctv, CheckCircle2, ClipboardCheck, GraduationCap, Plus, RadioTower, Search, ShieldCheck, UserCheck, Users, Wallet } from "lucide-react";
+import { ArrowDown, BellRing, Cctv, CheckCircle2, ClipboardCheck, Cpu, FileCheck2, GraduationCap, Plus, RadioTower, ScanSearch, Search, ShieldCheck, UserCheck, Users, Wallet } from "lucide-react";
 import { CTA, CtaBand, Reveal, useSeo } from "@/components/site";
 import { images, industries, org, organizationSchema, pages, services, servicesSchema, type ServiceId } from "@/data/site";
+import accessControlPhoto from "@/assets/generated/corporate-access-control.jpg";
+import controlRoomPhoto from "@/assets/generated/security-control-room.jpg";
+import nightPatrolPhoto from "@/assets/generated/security-night-patrol.jpg";
+import teamBriefingPhoto from "@/assets/generated/security-team-briefing.jpg";
 
 export const serviceIcons: Record<ServiceId, typeof ShieldCheck> = {
   "manned-guarding": ShieldCheck,
@@ -32,6 +36,62 @@ const proofStats = [
   { value: `${industries.length}`, label: "Operating environments" },
   { value: "24/7", label: "Operational support" },
   { value: "One", label: "Accountable partner" },
+];
+
+const securityModel = [
+  {
+    icon: UserCheck,
+    title: "People",
+    text: "Screened personnel, site-specific briefings and supervisors who keep every post accountable.",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Process",
+    text: "Written post orders, patrol routines, visitor controls and a defined escalation chain.",
+  },
+  {
+    icon: Cpu,
+    title: "Technology",
+    text: "Surveillance and reporting tools that help teams observe, verify and coordinate a response.",
+  },
+];
+
+const responsePath = [
+  { icon: ScanSearch, title: "Assess", text: "Map assets, access points, movement and site-specific vulnerabilities." },
+  { icon: ShieldCheck, title: "Protect", text: "Place the right posts, patrols and monitoring routines around the risk." },
+  { icon: BellRing, title: "Respond", text: "Give every alert a clear owner, escalation route and response action." },
+  { icon: FileCheck2, title: "Improve", text: "Review incidents, observations and changing site conditions regularly." },
+];
+
+const actionGallery = [
+  {
+    image: accessControlPhoto,
+    title: "Access control",
+    text: "Courteous visitor verification and entry records at a working corporate lobby.",
+    className: "lg:col-span-7",
+    imageClassName: "object-center",
+  },
+  {
+    image: teamBriefingPhoto,
+    title: "Pre-shift briefing",
+    text: "Site duties, patrol areas and response responsibilities reviewed before deployment.",
+    className: "lg:col-span-5",
+    imageClassName: "object-center",
+  },
+  {
+    image: controlRoomPhoto,
+    title: "Control-room monitoring",
+    text: "Real people reviewing live camera views and coordinating on-ground verification.",
+    className: "lg:col-span-5",
+    imageClassName: "object-center",
+  },
+  {
+    image: nightPatrolPhoto,
+    title: "After-hours patrol",
+    text: "Routine perimeter checks documented by a two-person team after dark.",
+    className: "lg:col-span-7",
+    imageClassName: "object-center",
+  },
 ];
 
 export default function Home() {
@@ -97,7 +157,42 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-white py-16 md:py-24">
+      <section id="aiif-in-action" className="bg-white py-16 md:py-24">
+        <div className="mx-auto max-w-[1530px] px-5 sm:px-8 lg:px-12">
+          <Reveal><p className="section-label">AIIF in Action</p></Reveal>
+          <div className="mt-10 grid gap-8 lg:grid-cols-2 lg:items-end">
+            <Reveal><h2 className="max-w-2xl text-4xl font-normal leading-tight text-navy-deep md:text-5xl">Security work, shown as it really happens.</h2></Reveal>
+            <Reveal delay={0.04}><p className="max-w-xl text-lg leading-7 text-slate-600">From a visitor arriving in the morning to a patrol after dark, dependable protection is built through ordinary actions performed carefully and consistently.</p></Reveal>
+          </div>
+
+          <div className="mt-12 grid gap-3 lg:grid-cols-12 lg:auto-rows-[390px]">
+            {actionGallery.map((item, index) => (
+              <Reveal key={item.title} delay={0.035 * index} className={`group relative min-h-[360px] overflow-hidden bg-navy-deep ${item.className}`}>
+                <img src={item.image} alt={item.title} width="1280" height="1280" loading="lazy" className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.025] ${item.imageClassName}`} />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,24,38,.02)_35%,rgba(4,24,38,.9)_100%)]" />
+                <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
+                  <div className="flex items-start gap-4 border-l-2 border-blue-300 pl-5">
+                    <span className="mt-1 text-sm font-semibold text-blue-200">0{index + 1}</span>
+                    <div>
+                      <h3 className="text-2xl font-semibold">{item.title}</h3>
+                      <p className="mt-2 max-w-xl text-sm leading-6 text-white/70">{item.text}</p>
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={0.08}>
+            <div className="mt-10 flex flex-col gap-6 border-t border-slate-300 pt-8 md:flex-row md:items-center md:justify-between">
+              <p className="max-w-3xl text-xl font-medium leading-8 text-navy-deep">The uniform may be the most visible part of the service. The planning, supervision and communication behind it are what keep the service dependable.</p>
+              <CTA href="/industries" variant="ghost" testId="button-home-gallery-industries">See Industry Solutions</CTA>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="methodology" className="bg-[#edf2f7] py-16 md:py-24">
         <div className="mx-auto max-w-[1530px] px-5 sm:px-8 lg:px-12">
           <Reveal><p className="section-label">How We Get It Done</p></Reveal>
           <div className="mt-10 grid overflow-hidden lg:grid-cols-2">
@@ -115,6 +210,71 @@ export default function Home() {
                 ))}
               </ul>
             </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section id="security-model" className="overflow-hidden bg-[#e9eef4] py-16 md:py-24">
+        <div className="mx-auto max-w-[1530px] px-5 sm:px-8 lg:px-12">
+          <Reveal><p className="section-label">Integrated Security Model</p></Reveal>
+          <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,.78fr)_minmax(0,1.22fr)] lg:gap-16">
+            <Reveal>
+              <div className="lg:sticky lg:top-44">
+                <h2 className="max-w-xl text-4xl font-normal leading-tight text-navy-deep md:text-5xl">Protection is more than a guard at the gate.</h2>
+                <p className="mt-6 max-w-xl text-lg leading-7 text-slate-600">AIIF brings trained people, practical operating procedures and surveillance together. Each layer supports the others, helping teams detect concerns early, act with clarity and keep clients informed.</p>
+                <div className="mt-8 border-l-2 border-signal pl-5">
+                  <p className="font-semibold text-navy-deep">One team. One response structure.</p>
+                  <p className="mt-2 max-w-md text-sm leading-6 text-slate-600">From the first site walk-through to daily supervision, responsibility stays visible at every stage.</p>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.06}>
+              <div className="bg-navy-deep text-white">
+                <div className="border-b border-white/15 px-6 py-5 sm:px-8">
+                  <p className="flex items-center gap-3 text-sm font-semibold text-blue-200"><span className="h-2.5 w-2.5 rounded-full bg-signal" /> People, process and technology working together</p>
+                </div>
+                <div>
+                  {securityModel.map((layer, index) => (
+                    <article key={layer.title} className="grid gap-5 border-b border-white/15 px-6 py-7 last:border-b-0 sm:grid-cols-[4.5rem_1fr] sm:px-8 sm:py-8">
+                      <div className="flex items-center gap-4 sm:block">
+                        <span className="text-sm font-semibold text-white/40">0{index + 1}</span>
+                        <layer.icon aria-hidden="true" className="h-7 w-7 text-blue-300 sm:mt-5" />
+                      </div>
+                      <div>
+                        <h3 className="text-2xl font-semibold">{layer.title}</h3>
+                        <p className="mt-3 max-w-xl leading-7 text-white/65">{layer.text}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          </div>
+
+          <div className="mt-16 md:mt-20">
+            <Reveal>
+              <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                <h2 className="max-w-xl text-3xl font-semibold text-navy-deep md:text-4xl">From risk to readiness</h2>
+                <p className="max-w-xl leading-7 text-slate-600">A continuous security cycle built around the real conditions of each site.</p>
+              </div>
+            </Reveal>
+            <ol className="mt-8 grid border-l border-t border-slate-300 sm:grid-cols-2 lg:grid-cols-4">
+              {responsePath.map((step, index) => (
+                <Reveal key={step.title} delay={0.04 * index} className="h-full">
+                  <li className="flex h-full min-h-64 flex-col border-b border-r border-slate-300 bg-white p-6 sm:p-7">
+                    <div className="flex items-center justify-between">
+                      <step.icon aria-hidden="true" className="h-7 w-7 stroke-[1.6] text-signal" />
+                      <span className="text-sm font-semibold text-slate-400">0{index + 1}</span>
+                    </div>
+                    <div className="mt-auto pt-12">
+                      <h3 className="text-2xl font-semibold text-navy-deep">{step.title}</h3>
+                      <p className="mt-3 text-sm leading-6 text-slate-600">{step.text}</p>
+                    </div>
+                  </li>
+                </Reveal>
+              ))}
+            </ol>
           </div>
         </div>
       </section>

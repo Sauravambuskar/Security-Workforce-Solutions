@@ -1,10 +1,83 @@
 import { useEffect } from "react";
 import { Link, useSearch } from "wouter";
-import { Building2, Check, Plus } from "lucide-react";
+import { Building2, Cctv, Check, ClipboardCheck, FileText, Flame, PackageCheck, Plus, RadioTower, ShieldCheck, Users } from "lucide-react";
 import { CTA, CtaBand, PageHero, Reveal, useSeo } from "@/components/site";
 import { images, organizationSchema, pages, services, servicesSchema, type ServiceId } from "@/data/site";
 import { serviceIcons } from "@/pages/home";
 import aiifLogo from "@/assets/aiif-logo-hq.png";
+
+const securityCoverage = [
+  {
+    icon: ShieldCheck,
+    title: "Access & perimeter control",
+    text: "Gate posts, credential checks, boundary patrols and clear control of restricted areas.",
+  },
+  {
+    icon: Users,
+    title: "Visitor & vehicle movement",
+    text: "Entry registers, delivery coordination and movement checks shaped around the premises.",
+  },
+  {
+    icon: Cctv,
+    title: "Surveillance coordination",
+    text: "Camera observations connected to an on-ground team that can verify and respond.",
+  },
+  {
+    icon: PackageCheck,
+    title: "Material movement",
+    text: "Inward and outward checks carried out against the client's authorised process.",
+  },
+  {
+    icon: RadioTower,
+    title: "Incident escalation",
+    text: "A defined route for raising an alert, informing stakeholders and coordinating action.",
+  },
+  {
+    icon: Flame,
+    title: "Emergency readiness",
+    text: "Site briefings for alarms, assembly points, evacuation support and first-response duties.",
+  },
+];
+
+const deploymentControls = [
+  { title: "Written site instructions", text: "Post duties, timings, prohibited actions and reporting contacts are documented before deployment." },
+  { title: "Shift handover discipline", text: "Open observations and important site updates move from one shift to the next." },
+  { title: "Supervisory checks", text: "Guard posts, registers, appearance and readiness are reviewed against the agreed assignment." },
+  { title: "Attendance continuity", text: "Attendance visibility and replacement planning help reduce uncovered posts." },
+  { title: "Incident documentation", text: "Events are recorded with the facts, action taken and the people informed." },
+];
+
+const trainingTracks = [
+  "Conduct, grooming and communication",
+  "Access control and visitor handling",
+  "Observation, patrolling and reporting",
+  "Fire alarm and evacuation awareness",
+  "Crowd, conflict and emergency response basics",
+  "Site-specific duties before taking post",
+];
+
+const serviceFaqs = [
+  {
+    question: "How is the security requirement for a site decided?",
+    answer: "We begin with the premises, operating hours, entry points, movement patterns, sensitive areas and the responsibilities expected at each post. The proposed team and duty structure are then built around that assessment.",
+  },
+  {
+    question: "Can guards and surveillance work as one service?",
+    answer: "Yes. A combined plan can link camera monitoring with guard posts, patrol routes and an escalation contact so an observation on screen leads to a clear on-site action.",
+  },
+  {
+    question: "What happens after personnel are deployed?",
+    answer: "The service continues through attendance oversight, shift handovers, supervisory checks, incident review and periodic updates to post instructions when site conditions change.",
+  },
+  {
+    question: "Can the training be customised for our premises?",
+    answer: "Yes. Site-specific briefings can cover your access rules, visitor process, restricted zones, emergency contacts, alarm procedure and reporting format.",
+  },
+  {
+    question: "What information is useful for a proposal?",
+    answer: "Share the site type, location, operating hours, number of entry points, approximate footfall, current concerns and the services you need. AIIF can refine the scope after a site discussion.",
+  },
+];
 
 function SurveillanceArtwork() {
   return (
@@ -107,6 +180,124 @@ export default function Services() {
                 </li>
               ))}
             </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="security-coverage" className="bg-white py-16 md:py-24">
+        <div className="mx-auto max-w-[1530px] px-5 sm:px-8 lg:px-12">
+          <Reveal><p className="section-label">Comprehensive Security Coverage</p></Reveal>
+          <div className="mt-10 grid gap-8 lg:grid-cols-2 lg:items-end">
+            <Reveal><h2 className="max-w-2xl text-4xl font-normal leading-tight text-navy-deep md:text-5xl">The details that turn guarding into a security programme.</h2></Reveal>
+            <Reveal delay={0.04}><p className="max-w-xl text-lg leading-7 text-slate-600">A deployment can combine physical presence, site procedures and monitoring support. The exact scope is selected after understanding the risks and daily movement at your premises.</p></Reveal>
+          </div>
+
+          <div className="mt-12 grid border-l border-t border-slate-200 md:grid-cols-2 xl:grid-cols-3">
+            {securityCoverage.map((item, index) => (
+              <Reveal key={item.title} delay={0.025 * index} className="h-full">
+                <article className="flex h-full min-h-64 flex-col border-b border-r border-slate-200 p-6 sm:p-8">
+                  <div className="flex items-center justify-between">
+                    <item.icon aria-hidden="true" className="h-8 w-8 stroke-[1.5] text-signal" />
+                    <span className="text-sm font-semibold text-slate-400">0{index + 1}</span>
+                  </div>
+                  <div className="mt-auto pt-12">
+                    <h3 className="text-2xl font-semibold text-navy-deep">{item.title}</h3>
+                    <p className="mt-3 leading-7 text-slate-600">{item.text}</p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="deployment-controls" className="overflow-hidden bg-navy-deep text-white">
+        <div className="mx-auto grid max-w-[1530px] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]">
+          <div className="px-5 py-16 sm:px-8 md:py-20 lg:px-12 lg:py-24">
+            <Reveal><p className="section-label section-kicker-light">Control Behind the Deployment</p></Reveal>
+            <Reveal delay={0.03}>
+              <h2 className="mt-9 max-w-2xl text-4xl font-semibold leading-tight md:text-5xl">Visible at the post. Accountable behind the scenes.</h2>
+              <p className="mt-5 max-w-2xl text-lg leading-7 text-white/65">Reliable security depends on the routines that surround every shift. These controls create a shared operating standard for the guard, supervisor and client contact.</p>
+            </Reveal>
+            <div className="mt-10 border-t border-white/15">
+              {deploymentControls.map((control, index) => (
+                <Reveal key={control.title} delay={0.025 * index}>
+                  <article className="grid gap-3 border-b border-white/15 py-6 sm:grid-cols-[3rem_0.8fr_1.2fr] sm:gap-5">
+                    <span className="text-sm font-semibold text-blue-300">0{index + 1}</span>
+                    <h3 className="text-lg font-semibold">{control.title}</h3>
+                    <p className="text-sm leading-6 text-white/60">{control.text}</p>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative min-h-[620px] lg:min-h-full">
+            <img src={images.trainingTeam} alt="AIIF personnel assembled for operational training" width="1599" height="1066" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,24,38,.08)_15%,rgba(4,24,38,.92)_100%)]" />
+            <Reveal className="absolute inset-x-0 bottom-0 p-6 sm:p-10 lg:p-12">
+              <div className="border-l-2 border-blue-300 pl-5">
+                <p className="text-sm font-semibold text-blue-200">Training continues on site</p>
+                <h3 className="mt-3 max-w-xl text-3xl font-semibold">Brief, practise, deploy and refresh.</h3>
+                <p className="mt-4 max-w-xl leading-7 text-white/70">Induction builds the foundation. Site briefings and refreshers keep duties relevant to the actual environment.</p>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section id="training-readiness" className="bg-[#edf2f7] py-16 md:py-24">
+        <div className="mx-auto max-w-[1530px] px-5 sm:px-8 lg:px-12">
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-20">
+            <div>
+              <Reveal><p className="section-label">Training & Readiness</p></Reveal>
+              <Reveal delay={0.03}>
+                <h2 className="mt-9 text-4xl font-normal leading-tight text-navy-deep md:text-5xl">Prepared for the post, not just placed at the post.</h2>
+                <p className="mt-6 text-lg leading-7 text-slate-600">Training focuses on the behaviours and actions personnel need during an ordinary shift and when conditions suddenly change.</p>
+              </Reveal>
+            </div>
+            <Reveal delay={0.06}>
+              <ul className="grid border-l border-t border-slate-300 sm:grid-cols-2">
+                {trainingTracks.map((track) => (
+                  <li key={track} className="flex min-h-28 items-start gap-4 border-b border-r border-slate-300 bg-white p-5 sm:p-6">
+                    <Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-signal" />
+                    <span className="font-semibold leading-6 text-navy-deep">{track}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-7 flex items-start gap-4 border-l-2 border-signal pl-5">
+                <ClipboardCheck aria-hidden="true" className="mt-1 h-6 w-6 shrink-0 text-signal" />
+                <p className="max-w-2xl leading-7 text-slate-600">The training plan can be aligned with the client's site instructions, emergency contacts and reporting expectations.</p>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section id="security-faqs" className="bg-white py-16 md:py-24">
+        <div className="mx-auto max-w-[1530px] px-5 sm:px-8 lg:px-12">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,.7fr)_minmax(0,1.3fr)] lg:gap-20">
+            <Reveal>
+              <p className="section-label">Security Service FAQs</p>
+              <h2 className="mt-9 text-4xl font-normal leading-tight text-navy-deep md:text-5xl">Useful answers before we assess your site.</h2>
+              <div className="mt-8"><CTA href="/contact" testId="button-services-faq-contact">Discuss Your Requirement</CTA></div>
+            </Reveal>
+            <div className="border-t border-slate-300">
+              {serviceFaqs.map((faq, index) => (
+                <Reveal key={faq.question} delay={0.025 * index}>
+                  <details className="group border-b border-slate-300">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-semibold text-navy-deep [&::-webkit-details-marker]:hidden">
+                      <span>{faq.question}</span>
+                      <Plus aria-hidden="true" className="h-5 w-5 shrink-0 text-signal transition-transform group-open:rotate-45" />
+                    </summary>
+                    <div className="flex gap-4 pb-7 pr-10 text-slate-600">
+                      <FileText aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-signal" />
+                      <p className="max-w-3xl leading-7">{faq.answer}</p>
+                    </div>
+                  </details>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>
