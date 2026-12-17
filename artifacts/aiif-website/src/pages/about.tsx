@@ -29,7 +29,7 @@ export default function About() {
       <PageHero eyebrow="About AIIF" title={<>A partnership built around protection.</>} intro={`${org.legalName} brings security, investigation, workforce services and professional training together under one accountable operating structure.`} image={images.indianSecurityTeam} />
 
       <section id="page-content" className="bg-[#f3f4f5] py-16 md:py-24">
-        <div className="mx-auto max-w-[1530px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1206px] px-5 sm:px-8 lg:px-12">
           <Reveal><p className="section-label">About Us</p></Reveal>
           <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
@@ -50,7 +50,7 @@ export default function About() {
       </section>
 
       <section className="bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-[1530px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1206px] px-5 sm:px-8 lg:px-12">
           <Reveal><p className="section-label">How We Get It Done</p></Reveal>
           <div className="mt-10 grid lg:grid-cols-2">
             <Reveal><img src={images.tacticalGuards} alt="AIIF security team prepared for a site assignment" width="1599" height="1066" loading="lazy" className="h-full min-h-[450px] w-full object-cover" /></Reveal>
@@ -65,7 +65,7 @@ export default function About() {
       </section>
 
       <section className="bg-[#f3f4f5] py-16 md:py-24">
-        <div className="mx-auto max-w-[1530px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1206px] px-5 sm:px-8 lg:px-12">
           <Reveal><p className="section-label">Our Capabilities</p></Reveal>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {standards.map((item, index) => (
@@ -82,7 +82,7 @@ export default function About() {
       </section>
 
       <section className="bg-navy-deep py-16 text-white md:py-24">
-        <div className="mx-auto grid max-w-[1530px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:px-12">
+        <div className="mx-auto grid max-w-[1206px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:px-12">
           <Reveal>
             <img
               src={images.corporateOfficers}
@@ -94,16 +94,16 @@ export default function About() {
             />
           </Reveal>
           <Reveal delay={0.05}>
-            <p className="text-sm font-semibold text-blue-300">Careers at AIIF</p>
+            <p className="text-sm font-semibold text-red-200">Careers at AIIF</p>
             <h2 className="mt-5 max-w-xl text-4xl font-semibold leading-tight md:text-5xl">Join a team built on discipline and responsibility.</h2>
             <p className="mt-6 max-w-xl text-lg leading-7 text-white/75">AIIF recruits security and support professionals for client sites. Opening details, eligibility and joining instructions are shared through the company&apos;s official public channel.</p>
-            <a href={org.instagram} target="_blank" rel="noreferrer" className="mt-8 inline-flex min-h-12 items-center justify-center bg-signal px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1649bc]" data-testid="link-careers-instagram">View Current Updates</a>
+            <a href={org.instagram} target="_blank" rel="noreferrer" className="mt-8 inline-flex min-h-12 items-center justify-center bg-signal px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#96262b]" data-testid="link-careers-instagram">View Current Updates</a>
           </Reveal>
         </div>
       </section>
 
       <section className="bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-[1530px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1206px] px-5 sm:px-8 lg:px-12">
           <Reveal><p className="section-label">What We Stand For</p></Reveal>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {values.map((item, index) => (

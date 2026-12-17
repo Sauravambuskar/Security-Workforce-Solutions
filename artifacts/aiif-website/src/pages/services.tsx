@@ -116,7 +116,7 @@ export default function Services() {
       <PageHero eyebrow="Our Services" title={<>Expert support for every part of the operation.</>} intro="AIIF combines security personnel, technology, investigation, workforce support and training in one integrated service model." image={images.tacticalGuards} imageFocus="top" />
 
       <section id="page-content" className="bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-[1530px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1206px] px-5 sm:px-8 lg:px-12">
           <Reveal><p className="section-label">Services We Offer</p></Reveal>
           <div className="mt-9 grid gap-8 md:grid-cols-2">
             <Reveal><h2 className="max-w-md text-4xl font-normal leading-tight text-navy-deep md:text-5xl">An alliance of experts at your service.</h2></Reveal>
@@ -135,7 +135,7 @@ export default function Services() {
                       <span className={`absolute right-6 top-6 grid h-14 w-14 place-items-center rounded-full bg-white shadow-sm ${selected ? "text-navy" : "text-signal"}`}><Plus aria-hidden="true" className="h-5 w-5" /></span>
                     </div>
                     <div className="flex min-h-28 items-center gap-4 px-7 py-6">
-                      <Icon aria-hidden="true" className="h-6 w-6 shrink-0 text-blue-200" />
+                      <Icon aria-hidden="true" className="h-6 w-6 shrink-0 text-red-100" />
                       <h3 className="text-2xl font-semibold">{service.name}</h3>
                     </div>
                   </Link>
@@ -147,7 +147,7 @@ export default function Services() {
       </section>
 
       <section id="service-detail" className="bg-[#f3f4f5] py-16 md:py-24" aria-live="polite">
-        <div className="mx-auto max-w-[1530px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1206px] px-5 sm:px-8 lg:px-12">
           <p className="section-label">Selected Service</p>
           <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
@@ -185,7 +185,7 @@ export default function Services() {
       </section>
 
       <section id="security-coverage" className="bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-[1530px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1206px] px-5 sm:px-8 lg:px-12">
           <Reveal><p className="section-label">Comprehensive Security Coverage</p></Reveal>
           <div className="mt-10 grid gap-8 lg:grid-cols-2 lg:items-end">
             <Reveal><h2 className="max-w-2xl text-4xl font-normal leading-tight text-navy-deep md:text-5xl">The details that turn guarding into a security programme.</h2></Reveal>
@@ -212,7 +212,7 @@ export default function Services() {
       </section>
 
       <section id="deployment-controls" className="overflow-hidden bg-navy-deep text-white">
-        <div className="mx-auto grid max-w-[1530px] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]">
+        <div className="mx-auto grid max-w-[1206px] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]">
           <div className="px-5 py-16 sm:px-8 md:py-20 lg:px-12 lg:py-24">
             <Reveal><p className="section-label section-kicker-light">Control Behind the Deployment</p></Reveal>
             <Reveal delay={0.03}>
@@ -223,7 +223,7 @@ export default function Services() {
               {deploymentControls.map((control, index) => (
                 <Reveal key={control.title} delay={0.025 * index}>
                   <article className="grid gap-3 border-b border-white/15 py-6 sm:grid-cols-[3rem_0.8fr_1.2fr] sm:gap-5">
-                    <span className="text-sm font-semibold text-blue-300">0{index + 1}</span>
+                    <span className="text-sm font-semibold text-red-200">0{index + 1}</span>
                     <h3 className="text-lg font-semibold">{control.title}</h3>
                     <p className="text-sm leading-6 text-white/60">{control.text}</p>
                   </article>
@@ -236,8 +236,8 @@ export default function Services() {
             <img src={images.trainingTeam} alt="AIIF personnel assembled for operational training" width="1599" height="1066" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,24,38,.08)_15%,rgba(4,24,38,.92)_100%)]" />
             <Reveal className="absolute inset-x-0 bottom-0 p-6 sm:p-10 lg:p-12">
-              <div className="border-l-2 border-blue-300 pl-5">
-                <p className="text-sm font-semibold text-blue-200">Training continues on site</p>
+              <div className="border-l-2 border-red-200 pl-5">
+                <p className="text-sm font-semibold text-red-100">Training continues on site</p>
                 <h3 className="mt-3 max-w-xl text-3xl font-semibold">Brief, practise, deploy and refresh.</h3>
                 <p className="mt-4 max-w-xl leading-7 text-white/70">Induction builds the foundation. Site briefings and refreshers keep duties relevant to the actual environment.</p>
               </div>
@@ -246,8 +246,8 @@ export default function Services() {
         </div>
       </section>
 
-      <section id="training-readiness" className="bg-[#edf2f7] py-16 md:py-24">
-        <div className="mx-auto max-w-[1530px] px-5 sm:px-8 lg:px-12">
+      <section id="training-readiness" className="bg-[#f6f6f6] py-16 md:py-24">
+        <div className="mx-auto max-w-[1206px] px-5 sm:px-8 lg:px-12">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-20">
             <div>
               <Reveal><p className="section-label">Training & Readiness</p></Reveal>
@@ -275,7 +275,7 @@ export default function Services() {
       </section>
 
       <section id="security-faqs" className="bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-[1530px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1206px] px-5 sm:px-8 lg:px-12">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,.7fr)_minmax(0,1.3fr)] lg:gap-20">
             <Reveal>
               <p className="section-label">Security Service FAQs</p>

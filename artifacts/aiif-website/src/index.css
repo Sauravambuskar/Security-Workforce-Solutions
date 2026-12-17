@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;900&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -55,8 +55,8 @@
   --font-sans: var(--app-font-sans);
   --font-serif: Georgia, serif;
   --font-mono: ui-monospace, monospace;
-  --font-display: 'Oswald', sans-serif;
-  --font-cond: 'Barlow', sans-serif;
+  --font-display: 'Roboto', sans-serif;
+  --font-cond: 'Roboto', sans-serif;
   --radius-sm: 0;
   --radius-md: 0.125rem;
   --radius-lg: 0.25rem;
@@ -64,46 +64,46 @@
 }
 
 :root {
-  --navy: 214 61% 26%;
-  --navy-deep: 210 31% 23%;
-  --signal: 220 79% 51%;
+  --navy: 210 14% 22%;
+  --navy-deep: 0 0% 15%;
+  --signal: 358 61% 47%;
   --paper: 210 20% 97%;
   --brass: 41 52% 54%;
   --background: 0 0% 100%;
-  --foreground: 213 28% 16%;
+  --foreground: 228 3% 30%;
   --border: 214 14% 82%;
   --input: 214 14% 74%;
-  --ring: 220 79% 51%;
+  --ring: 358 61% 47%;
   --card: 0 0% 100%;
-  --card-foreground: 213 28% 16%;
+  --card-foreground: 228 3% 30%;
   --card-border: 214 14% 86%;
   --popover: 0 0% 100%;
-  --popover-foreground: 213 28% 16%;
+  --popover-foreground: 228 3% 30%;
   --popover-border: 214 14% 82%;
-  --primary: 214 61% 26%;
+  --primary: 210 14% 22%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 210 31% 23%;
+  --secondary: 0 0% 15%;
   --secondary-foreground: 0 0% 100%;
   --muted: 210 18% 94%;
   --muted-foreground: 215 12% 45%;
   --accent: 213 33% 94%;
-  --accent-foreground: 214 61% 26%;
+  --accent-foreground: 210 14% 22%;
   --destructive: 220 70% 42%;
   --destructive-foreground: 0 0% 100%;
-  --chart-1: 220 79% 51%;
-  --chart-2: 214 61% 26%;
+  --chart-1: 358 61% 47%;
+  --chart-2: 210 14% 22%;
   --chart-3: 41 52% 54%;
   --chart-4: 200 32% 55%;
   --chart-5: 215 18% 40%;
   --sidebar: 210 18% 96%;
-  --sidebar-foreground: 213 28% 16%;
+  --sidebar-foreground: 228 3% 30%;
   --sidebar-border: 214 14% 82%;
-  --sidebar-primary: 214 61% 26%;
+  --sidebar-primary: 210 14% 22%;
   --sidebar-primary-foreground: 0 0% 100%;
   --sidebar-accent: 213 33% 94%;
-  --sidebar-accent-foreground: 214 61% 26%;
-  --sidebar-ring: 220 79% 51%;
-  --app-font-sans: 'Barlow', Arial, sans-serif;
+  --sidebar-accent-foreground: 210 14% 22%;
+  --sidebar-ring: 358 61% 47%;
+  --app-font-sans: 'Roboto', Arial, sans-serif;
   --button-outline: rgba(30, 64, 115, 0.12);
   --badge-outline: rgba(30, 64, 115, 0.06);
   --elevate-1: rgba(30, 64, 115, 0.04);
@@ -122,11 +122,11 @@
   html { scroll-behavior: smooth; }
   @media (pointer: fine) { html { overscroll-behavior: none; } }
   body { @apply bg-background font-sans text-foreground antialiased; overflow-x: clip; font-size: 16px; }
-  h1, h2, h3, h4 { font-family: var(--app-font-sans); letter-spacing: -0.025em; text-wrap: balance; }
+  h1, h2, h3, h4 { font-family: var(--app-font-sans); letter-spacing: 0em; text-wrap: balance; }
   p { text-wrap: pretty; }
   img { display: block; }
   a, button, input, select, textarea { touch-action: manipulation; -webkit-tap-highlight-color: rgb(37 99 235 / 0.16); }
-  [id] { scroll-margin-top: 170px; }
+  [id] { scroll-margin-top: 24px; }
   ::selection { background: hsl(var(--signal)); color: white; }
   :focus-visible { outline: 2px solid hsl(var(--signal)); outline-offset: 3px; }
 }
@@ -161,3 +161,70 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }
+
+.top-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #272727;
+  color: white;
+  height: 48px;
+}
+.top-strip strong { font-size: 18px; }
+.masthead, .company-home {
+  width: min(1110px, 90%);
+  margin: auto;
+}
+.masthead { height: 110px; display: flex; align-items: center; color: #242424; }
+.brand-text { font-size: 14px; line-height: 18px; font-weight: 700; border-bottom: 3px solid var(--color-signal); padding-bottom: 3px; }
+.nav-item { position: relative; }
+.nav-item > a { display: flex; align-items: center; gap: 5px; padding: 22px 16px; font-size: 14px; font-weight: 600; text-transform: uppercase; }
+.nav-item a:hover, .nav-item [aria-current] { color: var(--color-signal); }
+.nav-item > div { display:none; position:absolute; min-width:245px; border-top:3px solid var(--color-signal); background:white; box-shadow:0 8px 20px #0002; }
+.nav-item:is(:hover,:focus-within) > div { display:block; }
+.nav-item div a { display:block; padding:12px 18px; border-bottom:1px solid #eee; font-size:14px; }
+.side-links { position:fixed; right:10px; top:50%; transform:translateY(-50%); z-index:30; display:grid; gap:12px; }
+.side-links a { writing-mode:vertical-rl; transform:rotate(180deg); background:#111; color:white; padding:16px 8px; border:2px solid white; font-size:15px; font-weight:700; }
+.side-links a:last-child { background:var(--color-signal); }
+.showcase { position:relative; height:min(100svh,56.25vw); background:#222; }
+.showcase img { position:absolute; width:100%; height:100%; object-fit:cover; object-position:center 36%; transition:opacity .85s; }
+.showcase img[aria-hidden=true] { opacity:0; }
+.showcase button { display:grid; place-items:center; background:#0008; border-radius:50%; width:46px; height:46px; cursor:pointer; }
+.showcase button:hover { background:var(--color-signal); }
+.showcase svg { fill:currentColor; width:18px; }
+.company-home { font-size:17px; line-height:30px; padding-block:clamp(55px,10vw,150px) 65px; }
+.company-home section + section { margin-top:90px; }
+.company-home h1, .company-home h2 { color:#313941; }
+.company-home h1 { font-size:28px; line-height:1.4; margin-bottom:35px; text-wrap:pretty; }
+.company-home h2 { font-weight:900; line-height:1.15; margin-bottom:12px; }
+.company-home h2:not([class]) { font-size:40px; }
+.company-home :is(h1,h2) span { color:var(--color-signal); }
+.company-home p { margin-bottom:20px; }
+.feature { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:30px; }
+.framed { padding:14px 18px 14px 0; background:linear-gradient(to right,transparent 38%,var(--color-signal) 38%); }
+.framed img { width:100%; aspect-ratio:1.42; object-fit:cover; }
+.business { background:var(--color-signal); color:white; text-transform:uppercase; font-size:14px; font-weight:600; line-height:36px; }
+.business img { width:100%; aspect-ratio:350/416; object-fit:cover; object-position:50% 25%; }
+.business:hover { background:#272727; }
+.career { display:grid; align-items:center; grid-template-columns:repeat(3,1fr); }
+.career img { width:100%; height:320px; object-fit:cover; object-position:center top; }
+.company-home .career h2 { font-size:28px; }
+footer h2 { text-transform:uppercase; font-size:16px; }
+@media(max-width:1023px) {
+  .masthead { height:80px; }
+  .top-strip { height:38px; gap:7px; font-size:12px; }
+  .top-strip strong { font-size:13px; }
+  .brand-text { font-size:11px; line-height:14px; }
+  .side-links { display:none; }
+  .company-home h2 { font-size:36px; }
+}
+@media(max-width:767px) {
+  .showcase { height:60svh; max-height:115vw; }
+  .feature,.career { grid-template-columns:1fr; }
+  .career img:last-child { display:none; }
+  .company-home h1 { font-size:23px; }
+  .company-home h2:not([class]) { font-size:32px; }
+  .company-home section + section { margin-top:55px; }
+}
+@media(max-width:365px) { .brand-text { display:none; } }

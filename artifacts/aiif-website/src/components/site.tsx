@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDown, ArrowRight, Clock3, Instagram, Menu, X } from "lucide-react";
+import { ArrowDown, ArrowRight, ChevronDown, Search, Clock3, Instagram, Menu, X } from "lucide-react";
 import { org, services, type PageMeta } from "@/data/site";
 import aiifLogo from "@/assets/aiif-logo-hq.png";
 
 const NAV = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About Us" },
-  { href: "/services", label: "Services" },
+  { href: "/about", label: "Company" },
+  { href: "/services", label: "Solutions" },
   { href: "/industries", label: "Industries" },
-  { href: "/contact", label: "Contact" },
+  { href: "/contact", label: "Contact Us" },
 ];
 
 function setMeta(attr: "name" | "property", key: string, content: string) {
@@ -65,26 +65,29 @@ export function Logo({ compact = false, light = false }: { compact?: boolean; li
 
 export function CTA({ href, children, variant = "primary", testId }: { href: string; children: ReactNode; variant?: "primary" | "navy" | "ghost" | "light"; testId: string }) {
   const styles = {
-    primary: "bg-signal text-white hover:bg-[#1649bc]",
+    primary: "bg-signal text-white hover:bg-navy",
     navy: "bg-navy text-white hover:bg-navy-deep",
-    ghost: "border border-navy/30 text-navy hover:border-navy hover:bg-navy hover:text-white",
+    ghost: "border border-navy/60 text-signal hover:border-navy hover:bg-navy hover:text-white",
     light: "border border-white/65 text-white hover:bg-white hover:text-navy-deep",
   }[variant];
   return (
-    <Link href={href} data-testid={testId} className={`group inline-flex min-h-12 items-center justify-center gap-3 px-6 py-3 text-sm font-semibold transition-[background-color,color,border-color] ${styles}`}>
+    <Link href={href} data-testid={testId} className={`group inline-flex uppercase min-h-12 items-center justify-center gap-3 px-6 py-3 text-sm font-semibold transition-[background-color,color,border-color] ${styles}`}>
       {children}
-      <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+
     </Link>
   );
 }
 
 function Header() {
   const [location] = useLocation();
+  const [search, setSearch] = useState(false);
+  const [query, setQuery] = useState("");
+  const results = [...NAV, ...services.map(s => ({ label:s.name, href:`/services?s=${s.id}` }))].filter(item => item.label.toLowerCase().includes(query.trim().toLowerCase()));
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => setOpen(false), [location]);
+  useEffect(() => { setOpen(false); setSearch(false); }, [location]);
   useEffect(() => {
     if (!open) return undefined;
     const previousOverflow = document.body.style.overflow;
@@ -120,42 +123,42 @@ function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white text-slate-700 shadow-[0_1px_0_rgba(15,23,42,.04)]">
-      <div className="mx-auto flex h-[76px] min-w-0 max-w-[1530px] items-center justify-between gap-6 px-5 sm:h-[88px] sm:px-8 lg:gap-8 lg:px-12">
-        <Link href="/" data-testid="link-logo" aria-label="AIIF home" className="min-w-0 shrink-0"><Logo compact /></Link>
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
-          {NAV.map((item) => {
-            const active = location === item.href;
-            return (
-              <Link key={item.href} href={item.href} data-testid={`link-nav-${item.label.toLowerCase().replaceAll(" ", "-")}`} className={`relative px-5 py-3 text-[0.88rem] font-medium transition-colors ${active ? "text-signal" : "text-slate-500 hover:text-navy"}`}>
-                {item.label}
-                {active && <span className="absolute inset-x-5 -bottom-[21px] h-0.5 bg-signal" />}
-              </Link>
-            );
+    <header className="relative z-50 bg-white" onKeyDown={e => { if (e.key === "Escape") setSearch(false); }}>
+      <div className="top-strip">
+        <strong>AIIF <span className="text-red-400">Mumbai</span></strong>
+        <Clock3 size={17} /> 24/7 Operational Support
+        <a href={org.instagram} aria-label="AIIF on Instagram"><Instagram size={18}/></a>
+      </div>
+      <div className="masthead">
+        <Link href="/" data-testid="link-logo" aria-label="AIIF home" className="flex items-center gap-2">
+          <Logo />
+          <span className="brand-text">Alliance International<br/>Integrated Force<br/>Pvt Ltd</span>
+        </Link>
+        <nav className="ml-auto hidden items-center lg:flex" aria-label="Primary navigation">
+          {NAV.map(item => {
+            const links = item.href === "/services" ? services.map(s => ({href:`/services?s=${s.id}`,label:s.name}))
+              : item.href === "/about" ? [{href:"/about",label:"About AIIF"},{href:"/#careers",label:"Careers"}] : [];
+            return <div key={item.href} className="nav-item">
+              <Link href={item.href} aria-current={location === item.href ? "page" : undefined}>{item.label}{links.length > 0 && <ChevronDown size={14}/>}</Link>
+              {links.length > 0 && <div>{links.map(link => <a href={link.href} key={link.href}>{link.label}</a>)}</div>}
+            </div>;
           })}
         </nav>
-        <a href={org.instagram} target="_blank" rel="noreferrer" aria-label="AIIF on Instagram" className="hidden h-11 w-11 place-items-center border border-slate-200 text-slate-500 transition-colors hover:border-navy hover:text-navy lg:grid">
-          <Instagram aria-hidden="true" className="h-4 w-4" />
-        </a>
-        <button ref={menuButtonRef} type="button" onClick={() => setOpen((value) => !value)} className="grid h-12 w-12 shrink-0 place-items-center border border-slate-300 text-navy lg:hidden" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation">
+        <button className="ml-auto p-2 lg:ml-2" aria-label="Search site" aria-expanded={search} onClick={() => setSearch(!search)}>{search ? <X/> : <Search/>}</button>
+        {search && <div className="absolute inset-x-0 top-full mx-auto max-w-xl bg-white p-5 shadow-xl">
+          <input autoFocus aria-label="Search pages and services" className="w-full border p-3" placeholder="Search pages and services" value={query} onChange={e => setQuery(e.target.value)} />
+          <div className="max-h-[50vh] overflow-auto">{results.map(item => <a className="block py-2 hover:text-signal" key={item.href} href={item.href}>{item.label}</a>)}
+          {!results.length && <p className="py-3">No matching pages or services.</p>}</div>
+        </div>}
+        <button ref={menuButtonRef} type="button" onClick={() => {setSearch(false); setOpen(!open)}} className="grid h-12 w-12 shrink-0 place-items-center border border-slate-300 text-navy lg:hidden" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation">
           {open ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
         </button>
       </div>
 
-      <nav className="hidden border-t border-slate-200 lg:block" aria-label="Service navigation">
-        <div className="mx-auto grid max-w-[1530px] grid-cols-6 px-12">
-          {services.map((service) => (
-            <Link key={service.id} href={`/services?s=${service.id}`} className="flex min-h-16 items-center justify-center border-r border-slate-200 px-4 text-center text-xs font-semibold leading-snug text-slate-800 first:border-l hover:bg-slate-50 hover:text-signal">
-              {service.name}
-            </Link>
-          ))}
-        </div>
-      </nav>
-
       <AnimatePresence>
         {open && (
-          <motion.div ref={drawerRef} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Navigation menu" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mobile-drawer fixed inset-x-0 bottom-0 top-[77px] overflow-y-auto bg-white sm:top-[89px] lg:hidden">
-            <nav className="px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5" aria-label="Mobile navigation">
+          <motion.div ref={drawerRef} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Navigation menu" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mobile-drawer fixed inset-x-0 bottom-0 top-[118px] overflow-y-auto bg-white lg:hidden">
+            <nav onClick={e => { if ((e.target as Element).closest("a")) setOpen(false); }} className="px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5" aria-label="Mobile navigation">
               {NAV.map((item) => (
                 <Link key={item.href} href={item.href} className={`flex min-h-14 items-center justify-between border-b border-slate-200 text-xl font-medium ${location === item.href ? "text-signal" : "text-navy-deep"}`}>
                   {item.label}<ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -176,8 +179,8 @@ function Header() {
 
 function Footer() {
   return (
-    <footer className="bg-[#26394d] text-white/75">
-      <div className="mx-auto max-w-[1530px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+    <footer className="bg-[#272727] text-white/75">
+      <div className="mx-auto max-w-[1206px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo light />
@@ -214,10 +217,14 @@ export function Shell({ children }: { children: ReactNode }) {
     if (!window.location.search && !window.location.hash) window.scrollTo({ top: 0 });
   }, [location]);
   return (
-    <div className="min-h-[100dvh] overflow-x-hidden bg-white">
+    <div className="min-h-[100dvh] overflow-x-clip bg-white">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80] focus:bg-navy focus:px-4 focus:py-3 focus:text-white">Skip to content</a>
       <Header />
       <main id="main" tabIndex={-1}>{children}</main>
+      <aside className="side-links" aria-label="Quick links">
+        <a href="/#careers">Career Opportunities</a>
+        <Link href="/contact">Get In Touch Now</Link>
+      </aside>
       <Footer />
     </div>
   );
@@ -227,13 +234,13 @@ export function PageHero({ eyebrow, title, intro, image, imageFocus = "center" }
   return (
     <section className="relative min-h-[520px] overflow-hidden bg-navy-deep text-white md:min-h-[620px]">
       <img src={image} alt="" width="1536" height="1024" fetchPriority="high" className={`absolute inset-0 h-full w-full object-cover ${imageFocus === "top" ? "object-top" : "object-center"}`} />
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,22,33,.92)_0%,rgba(4,22,33,.72)_42%,rgba(4,22,33,.1)_78%)]" />
-      <div className="relative mx-auto flex min-h-[520px] max-w-[1530px] items-end px-5 pb-16 sm:px-8 md:min-h-[620px] md:pb-20 lg:px-12">
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(22,22,22,.92)_0%,rgba(22,22,22,.72)_42%,rgba(22,22,22,.1)_78%)]" />
+      <div className="relative mx-auto flex min-h-[520px] max-w-[1206px] items-end px-5 pb-16 sm:px-8 md:min-h-[620px] md:pb-20 lg:px-12">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold text-signal">{eyebrow}</p>
+          <p className="text-sm font-semibold text-white">{eyebrow}</p>
           <h1 className="mt-5 text-balance text-[2.5rem] font-semibold leading-[1.02] md:text-7xl">{title}</h1>
           <p className="mt-6 max-w-xl text-pretty text-lg leading-7 text-white/80">{intro}</p>
-          <a href="#page-content" className="mt-8 inline-flex items-center gap-3 text-sm font-semibold hover:text-signal"><span className="grid h-9 w-9 place-items-center rounded-full border border-signal text-signal"><ArrowDown aria-hidden="true" className="h-4 w-4" /></span> Explore this page</a>
+          <a href="#page-content" className="mt-8 inline-flex items-center gap-3 text-sm font-semibold hover:text-signal"><span className="grid h-9 w-9 place-items-center rounded-full border border-white text-white"><ArrowDown aria-hidden="true" className="h-4 w-4" /></span> Explore this page</a>
         </div>
       </div>
     </section>
@@ -242,13 +249,10 @@ export function PageHero({ eyebrow, title, intro, image, imageFocus = "center" }
 
 export function CtaBand() {
   return (
-    <section className="bg-[#edf2f7]">
-      <div className="mx-auto flex max-w-[1530px] flex-col gap-7 px-5 py-14 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
-        <div>
-          <p className="section-label">Start a conversation</p>
-          <h2 className="mt-5 text-balance text-4xl font-semibold text-navy-deep md:text-5xl">Plan the right team for your site.</h2>
-        </div>
-        <CTA href="/contact" variant="navy" testId="button-band-enquire">Request a Proposal</CTA>
+    <section className="bg-signal text-white">
+      <div className="mx-auto flex max-w-[1150px] flex-wrap items-center justify-center gap-6 px-5 py-6 md:justify-between">
+        <p className="font-bold">Security, surveillance and workforce services across India</p>
+        <CTA href="/contact" variant="light" testId="button-band-enquire">Get in Touch</CTA>
       </div>
     </section>
   );

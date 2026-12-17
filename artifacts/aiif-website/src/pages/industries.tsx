@@ -18,12 +18,12 @@ export default function Industries() {
       <PageHero eyebrow="Industries" title="Different sites. Same discipline." intro="Every premises has its own rhythm. Here is how AIIF adapts guarding, surveillance and workforce support to the sectors we serve." image={images.tacticalGuards} imageFocus="top" />
 
       <nav aria-label="Jump to industry" className="sticky top-[77px] z-30 border-b border-border bg-background/95 backdrop-blur sm:top-[89px] lg:top-[153px]">
-        <div className="mx-auto flex max-w-[1530px] gap-7 overflow-x-auto px-5 py-4 text-sm font-semibold whitespace-nowrap sm:px-8 lg:px-12">
+        <div className="mx-auto flex max-w-[1206px] gap-7 overflow-x-auto px-5 py-4 text-sm font-semibold whitespace-nowrap sm:px-8 lg:px-12">
           {industries.map((i) => <a key={i.id} href={`#${i.id}`} className="text-slate-600 transition-colors hover:text-signal" data-testid={`link-jump-${i.id}`}>{i.name}</a>)}
         </div>
       </nav>
 
-      <div className="mx-auto max-w-[1530px] space-y-20 px-5 py-16 sm:px-8 md:space-y-28 md:py-24 lg:px-12">
+      <div className="mx-auto max-w-[1206px] space-y-20 px-5 py-16 sm:px-8 md:space-y-28 md:py-24 lg:px-12">
         {industries.map((ind, idx) => (
           <section key={ind.id} id={ind.id} className="grid scroll-mt-44 items-center gap-10 lg:grid-cols-12 lg:scroll-mt-64 lg:gap-16">
             <Reveal className={`lg:col-span-5 ${idx % 2 ? "lg:order-2" : ""}`}>

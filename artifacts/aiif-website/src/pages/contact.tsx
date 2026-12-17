@@ -53,7 +53,7 @@ export default function Contact() {
     <>
       <PageHero eyebrow="Contact" title="Tell us about your site." intro="Share your premises, requirement and timings, or connect through AIIF's verified public profile." image={images.corporateOfficers} imageFocus="top" />
 
-      <section id="page-content" className="mx-auto grid max-w-[1530px] gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-12 lg:px-12">
+      <section id="page-content" className="mx-auto grid max-w-[1206px] gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-12 lg:px-12">
         <div className="lg:col-span-4 space-y-6">
           <Reveal>
             <div className="border border-slate-200 bg-[#f3f4f5] p-5">
@@ -64,7 +64,7 @@ export default function Contact() {
           <Reveal delay={0.06}>
             <div className="bg-navy-deep text-paper rounded-sm p-6 chevrons">
               <h2 className="text-2xl font-semibold">Reach AIIF</h2>
-              <p className="mt-3 flex items-start gap-3 text-sm leading-6 text-paper/75"><MapPin aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-blue-300" /> {org.registeredOffice}</p>
+              <p className="mt-3 flex items-start gap-3 text-sm leading-6 text-paper/75"><MapPin aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-red-200" /> {org.registeredOffice}</p>
               <p className="mt-5 text-sm text-paper/75">Verified public channel:</p>
               <a href={org.instagram} target="_blank" rel="noreferrer" data-testid="link-contact-instagram" className="mt-5 flex items-center gap-3 transition-colors hover:text-signal"><Instagram aria-hidden="true" className="h-5 w-5" /> @{org.handle}</a>
               <p className="mt-3 flex items-center gap-3"><Clock aria-hidden="true" className="h-5 w-5" /> 24/7 Support</p>
