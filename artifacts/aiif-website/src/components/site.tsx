@@ -233,8 +233,14 @@ export function Shell({ children }: { children: ReactNode }) {
       <Header />
       <main id="main" tabIndex={-1}>{children}</main>
       <aside className="side-links" aria-label="Quick links">
-        {location !== "/join-now" && <Link href="/join-now">Career Opportunities</Link>}
-        <Link href="/contact">Get In Touch Now</Link>
+        {location !== "/join-now" && <Link href="/join-now">
+          <span className="lg:hidden">Join Now</span>
+          <span className="hidden lg:inline">Career Opportunities</span>
+        </Link>}
+        <Link href="/contact">
+          <span className="lg:hidden">Contact Us</span>
+          <span className="hidden lg:inline">Get In Touch Now</span>
+        </Link>
       </aside>
       <Footer />
     </div>
