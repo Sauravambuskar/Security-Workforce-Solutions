@@ -1,8 +1,12 @@
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "wouter";
 import { Cctv, GraduationCap, Pause, Play, Search, ShieldCheck, SkipBack, SkipForward, Users, Wallet } from "lucide-react";
 import { CTA, CtaBand, useSeo } from "@/components/site";
 import { images, industries, org, organizationSchema, pages, services, servicesSchema, type ServiceId } from "@/data/site";
+import wideFilm from "@/assets/aiif-wide.mp4";
+import mobileFilm from "@/assets/aiif-mobile.mp4";
+import patrol from "@/assets/generated/security-night-patrol.jpg";
+import access from "@/assets/generated/corporate-access-control.jpg";
 import controlRoom from "@/assets/generated/security-control-room.jpg";
 import briefing from "@/assets/generated/security-team-briefing.jpg";
 
@@ -16,34 +20,73 @@ export const serviceIcons: Record<ServiceId, typeof ShieldCheck> = {
 };
 
 
-const scenes = [
-  [images.headquartersTeam, "AIIF security team at headquarters"],
-  [controlRoom, "Security staff monitoring CCTV feeds"],
-  [briefing, "Officers at a shift briefing"],
+const gallery = [
+  [briefing, "Pre-shift briefing", "Supervisors review post assignments, visitor procedures and emergency contacts before each shift."],
+  [access, "Visitor screening", "Guards check identification, confirm appointments and record arrivals at the entrance."],
+  [patrol, "Night patrol", "Officers check gates and perimeter lighting, then report anything unusual to the control room."],
 ];
 
 function Showcase() {
-  const [slide, setSlide] = useState(0);
-  const [playing, setPlaying] = useState(() => !matchMedia("(prefers-reduced-motion: reduce)").matches);
-  useEffect(() => {
-    if (!playing) return;
-    const timer = window.setInterval(() => setSlide(i => (i + 1) % scenes.length), 6500);
-    return () => clearInterval(timer);
-  }, [playing]);
-  function step(direction: number) {
-    setPlaying(false);
-    setSlide(i => (i + direction + scenes.length) % scenes.length);
+  const player = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [film] = useState(() => matchMedia("(max-width: 767px)").matches ? mobileFilm : wideFilm);
+  const [auto] = useState(() => !matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function skip(direction: number) {
+    const video = player.current;
+    if (!video || !Number.isFinite(video.duration)) return;
+    const starts = [0, 3.52, 7.04, 10.56, 14.08];
+    const index = starts.filter(t => t <= video.currentTime).length - 1;
+    video.currentTime = starts[(index + direction + starts.length) % starts.length] + 0.52;
+  }
+  function toggle() {
+    const video = player.current;
+    if (!video) return;
+    if (video.paused) void video.play().catch(() => setPlaying(false));
+    else video.pause();
   }
   return (
     <section className="showcase" aria-label="AIIF in action">
-      {scenes.map(([src, alt], index) => (
-        <img key={src} src={src} alt={alt} aria-hidden={index !== slide} fetchPriority={index ? "low" : "high"} />
-      ))}
-      <div className="absolute bottom-5 right-5 flex gap-3 text-white">
-        <button aria-label="Previous photo" onClick={() => step(-1)}><SkipBack /></button>
-        <button aria-label={playing ? "Pause slideshow" : "Play slideshow"} onClick={() => setPlaying(!playing)}>{playing ? <Pause /> : <Play />}</button>
-        <button aria-label="Next photo" onClick={() => step(1)}><SkipForward /></button>
+      {failed ? <img src={images.headquartersTeam} alt="AIIF team at headquarters" /> : <>
+        <video ref={player} autoPlay={auto} muted loop playsInline preload={auto ? "auto" : "none"}
+          poster={controlRoom} aria-label="AIIF security operations, from CCTV monitoring to guard briefings"
+          onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} src={film} onError={() => setFailed(true)} />
+        <div className="absolute bottom-5 right-5 flex gap-3 text-white">
+          <button aria-label="Previous scene" onClick={() => skip(-1)}><SkipBack /></button>
+          <button aria-label={playing ? "Pause video" : "Play video"} onClick={toggle}>{playing ? <Pause /> : <Play />}</button>
+          <button aria-label="Next scene" onClick={() => skip(1)}><SkipForward /></button>
+        </div>
+      </>}
+    </section>
+  );
+}
+
+function MediaGallery() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [selected, select] = useState(0);
+  return (
+    <section id="media">
+      <h2 className="text-center">News <span>and Media</span></h2>
+      <a className="block text-center text-sm font-bold uppercase text-signal" href={org.instagram} target="_blank" rel="noreferrer">View AIIF updates</a>
+      <div className="mt-10 grid gap-7 md:grid-cols-3">
+        {gallery.map(([photo,title,description],index) =>
+          <article key={title}>
+            <button className="group w-full cursor-zoom-in text-left" onClick={() => { select(index); dialog.current?.showModal(); }}>
+              <img src={photo} alt="" className="aspect-video w-full object-cover" loading="lazy"/>
+              <strong className="mt-5 block border-l-4 border-signal pl-3 text-lg text-navy group-hover:text-signal">{title}</strong>
+            </button>
+            <p className="mt-2">{description}</p>
+          </article>)}
       </div>
+      <dialog ref={dialog} className="m-auto w-[92vw] max-w-4xl backdrop:bg-black/80" aria-label="AIIF photo gallery">
+        <img src={gallery[selected][0]} alt={gallery[selected][1]} className="max-h-[72svh] w-full object-contain bg-black"/>
+        <div className="flex items-center justify-between gap-2 p-3 text-sm">
+          <button onClick={() => select((selected + gallery.length - 1) % gallery.length)} aria-label="Previous image"><SkipBack /></button>
+          <strong aria-live="polite">{gallery[selected][1]}</strong>
+          <button onClick={() => select((selected + 1) % gallery.length)} aria-label="Next image"><SkipForward /></button>
+          <button className="bg-signal px-3 py-2 text-white" onClick={() => dialog.current?.close()}>Close</button>
+        </div>
+      </dialog>
     </section>
   );
 }
@@ -84,6 +127,14 @@ export default function Home() {
               <div key={key}><dt className="uppercase">{key}</dt><dd className="text-3xl font-black text-signal">{value}</dd></div>)}
           </dl>
         </section>
+        <section className="office-map" id="presence">
+          <iframe loading="lazy" title="AIIF registered office in Bandra Kurla Complex" src="https://maps.google.com/maps?q=Platina+Tower+Bandra+Kurla+Complex+Mumbai&amp;z=15&amp;output=embed" />
+          <div>
+            <h2>Our <span>Presence</span></h2>
+            <p>{org.registeredOffice}</p>
+            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(org.registeredOffice)}`} target="_blank" rel="noreferrer" className="font-bold text-signal">Open in Google Maps</a>
+          </div>
+        </section>
         <section className="career" id="careers">
           <img src={images.corporateOfficers} alt="AIIF officers" loading="lazy" />
           <div className="relative bg-white px-8 py-16 shadow-lg">
@@ -108,6 +159,7 @@ export default function Home() {
             {industries.slice(0,3).map(i => <article key={i.id}><h3 className="font-bold text-navy">{i.name}</h3><p>{i.approach}</p></article>)}
           </div>
         </section>
+        <MediaGallery />
       </div>
       <CtaBand />
     </>

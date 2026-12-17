@@ -10,6 +10,7 @@ const NAV = [
   { href: "/about", label: "Company" },
   { href: "/services", label: "Solutions" },
   { href: "/industries", label: "Industries" },
+  { href: "/#careers", label: "Careers" },
   { href: "/contact", label: "Contact Us" },
 ];
 
@@ -82,7 +83,7 @@ function Header() {
   const [location] = useLocation();
   const [search, setSearch] = useState(false);
   const [query, setQuery] = useState("");
-  const results = [...NAV, ...services.map(s => ({ label:s.name, href:`/services?s=${s.id}` }))].filter(item => item.label.toLowerCase().includes(query.trim().toLowerCase()));
+  const results = [...NAV, {href:"/#presence",label:"Our Presence"}, {href:"/#media",label:"News and Media"}, ...services.map(s => ({ label:s.name, href:`/services?s=${s.id}` }))].filter(item => item.label.toLowerCase().includes(query.trim().toLowerCase()));
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -137,7 +138,8 @@ function Header() {
         <nav className="ml-auto hidden items-center lg:flex" aria-label="Primary navigation">
           {NAV.map(item => {
             const links = item.href === "/services" ? services.map(s => ({href:`/services?s=${s.id}`,label:s.name}))
-              : item.href === "/about" ? [{href:"/about",label:"About AIIF"},{href:"/#careers",label:"Careers"}] : [];
+              : item.href === "/about" ? [{href:"/about",label:"About AIIF"},{href:"/#presence",label:"Our Presence"},{href:"/#media",label:"News and Media"}] : [];
+            if (item.href.includes("#")) return <div key={item.href} className="nav-item"><a href={item.href}>{item.label}</a></div>;
             return <div key={item.href} className="nav-item">
               <Link href={item.href} aria-current={location === item.href ? "page" : undefined}>{item.label}{links.length > 0 && <ChevronDown size={14}/>}</Link>
               {links.length > 0 && <div>{links.map(link => <a href={link.href} key={link.href}>{link.label}</a>)}</div>}
@@ -160,10 +162,12 @@ function Header() {
           <motion.div ref={drawerRef} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Navigation menu" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mobile-drawer fixed inset-x-0 bottom-0 top-[118px] overflow-y-auto bg-white lg:hidden">
             <nav onClick={e => { if ((e.target as Element).closest("a")) setOpen(false); }} className="px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5" aria-label="Mobile navigation">
               {NAV.map((item) => (
-                <Link key={item.href} href={item.href} className={`flex min-h-14 items-center justify-between border-b border-slate-200 text-xl font-medium ${location === item.href ? "text-signal" : "text-navy-deep"}`}>
+                <a key={item.href} href={item.href} className={`flex min-h-14 items-center justify-between border-b border-slate-200 text-xl font-medium ${location === item.href ? "text-signal" : "text-navy-deep"}`}>
                   {item.label}<ArrowRight aria-hidden="true" className="h-4 w-4" />
-                </Link>
+                </a>
               ))}
+              <a className="block py-3" href="/#presence">Our Presence</a>
+              <a className="block py-3" href="/#media">News and Media</a>
               <p className="mt-8 text-xs font-semibold text-signal">Services</p>
               <div className="mt-2 grid gap-1">
                 {services.map((service) => <Link key={service.id} href={`/services?s=${service.id}`} className="py-2 text-sm text-slate-600 hover:text-navy">{service.name}</Link>)}
@@ -182,22 +186,23 @@ function Footer() {
     <footer className="bg-[#272727] text-white/75">
       <div className="mx-auto max-w-[1206px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Logo light />
+          <div className="lg:col-span-3">
+            <h2 className="font-semibold text-white">About AIIF</h2>
             <p className="mt-6 max-w-sm text-sm leading-6">Integrated security, investigation, workforce, payroll and training support for organisations across India.</p>
-            <p className="mt-5 max-w-sm text-xs leading-5 text-white/55">Registered office: {org.registeredOffice}</p>
+
             <p className="mt-6 flex items-center gap-2 text-sm text-white"><Clock3 aria-hidden="true" className="h-4 w-4 text-signal" /> 24/7 operational support</p>
           </div>
           <div className="lg:col-span-2">
-            <h2 className="text-sm font-semibold text-white">Company</h2>
-            <ul className="mt-5 space-y-3 text-sm">{NAV.map((item) => <li key={item.href}><Link href={item.href} className="hover:text-white">{item.label}</Link></li>)}</ul>
+            <h2 className="text-sm font-semibold text-white">Useful Links</h2>
+            <ul className="mt-5 space-y-3 text-sm">{NAV.map((item) => <li key={item.href}><a href={item.href} className="hover:text-white">{item.label}</a></li>)}</ul>
           </div>
           <div className="lg:col-span-4">
-            <h2 className="text-sm font-semibold text-white">Services</h2>
+            <h2 className="text-sm font-semibold text-white">Our Solutions</h2>
             <ul className="mt-5 grid gap-3 text-sm sm:grid-cols-2">{services.map((service) => <li key={service.id}><Link href={`/services?s=${service.id}`} className="hover:text-white">{service.name}</Link></li>)}</ul>
           </div>
-          <div className="lg:col-span-2">
-            <h2 className="text-sm font-semibold text-white">Connect</h2>
+          <div className="lg:col-span-3">
+            <h2 className="text-sm font-semibold text-white">Contact Details</h2>
+            <a href="/#presence" className="mt-5 block text-sm leading-6 hover:text-white">{org.registeredOffice}</a>
             <a href={org.instagram} target="_blank" rel="noreferrer" className="mt-5 flex items-center gap-2 text-sm hover:text-white"><Instagram aria-hidden="true" className="h-4 w-4" /> @{org.handle}</a>
             <div className="mt-7"><CTA href="/contact" variant="light" testId="button-footer-contact">Get in Touch</CTA></div>
           </div>
@@ -214,7 +219,14 @@ function Footer() {
 export function Shell({ children }: { children: ReactNode }) {
   const [location] = useLocation();
   useEffect(() => {
-    if (!window.location.search && !window.location.hash) window.scrollTo({ top: 0 });
+    function scrollToSection() {
+      const id = window.location.hash.slice(1);
+      if (id) document.getElementById(id)?.scrollIntoView();
+      else if (!window.location.search) window.scrollTo({ top: 0 });
+    }
+    scrollToSection();
+    window.addEventListener("hashchange", scrollToSection);
+    return () => window.removeEventListener("hashchange", scrollToSection);
   }, [location]);
   return (
     <div className="min-h-[100dvh] overflow-x-clip bg-white">
