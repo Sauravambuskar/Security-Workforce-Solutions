@@ -10,7 +10,7 @@ const NAV = [
   { href: "/about", label: "Company" },
   { href: "/services", label: "Solutions" },
   { href: "/industries", label: "Industries" },
-  { href: "/#careers", label: "Careers" },
+  { href: "/join-now", label: "Careers" },
   { href: "/contact", label: "Contact Us" },
 ];
 
@@ -139,7 +139,6 @@ function Header() {
           {NAV.map(item => {
             const links = item.href === "/services" ? services.map(s => ({href:`/services?s=${s.id}`,label:s.name}))
               : item.href === "/about" ? [{href:"/about",label:"About AIIF"},{href:"/#presence",label:"Our Presence"},{href:"/#media",label:"News and Media"}] : [];
-            if (item.href.includes("#")) return <div key={item.href} className="nav-item"><a href={item.href}>{item.label}</a></div>;
             return <div key={item.href} className="nav-item">
               <Link href={item.href} aria-current={location === item.href ? "page" : undefined}>{item.label}{links.length > 0 && <ChevronDown size={14}/>}</Link>
               {links.length > 0 && <div>{links.map(link => <a href={link.href} key={link.href}>{link.label}</a>)}</div>}
@@ -234,7 +233,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <Header />
       <main id="main" tabIndex={-1}>{children}</main>
       <aside className="side-links" aria-label="Quick links">
-        <a href="/#careers">Career Opportunities</a>
+        {location !== "/join-now" && <Link href="/join-now">Career Opportunities</Link>}
         <Link href="/contact">Get In Touch Now</Link>
       </aside>
       <Footer />

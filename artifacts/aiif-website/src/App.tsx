@@ -10,6 +10,7 @@ import Home from '@/pages/home';
 import About from '@/pages/about';
 import Services from '@/pages/services';
 import Industries from '@/pages/industries';
+import JoinNow from '@/pages/join-now';
 import Contact from '@/pages/contact';
 
 const queryClient = new QueryClient();
@@ -23,6 +24,7 @@ function Router() {
           <Route path="/about" component={About} />
           <Route path="/services" component={Services} />
           <Route path="/industries" component={Industries} />
+          <Route path="/join-now" component={JoinNow} />
           <Route path="/contact" component={Contact} />
           <Route component={NotFound} />
         </Switch>

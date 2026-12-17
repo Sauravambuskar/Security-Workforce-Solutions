@@ -139,8 +139,8 @@ export default function Home() {
           <img src={images.corporateOfficers} alt="AIIF officers" loading="lazy" />
           <div className="relative bg-white px-8 py-16 shadow-lg">
             <h2>Career <span>Opportunities</span></h2>
-            <p>Interested in joining AIIF? Find current openings and eligibility details on our official Instagram page.</p>
-            <a className="inline-block bg-signal px-6 py-2 text-sm font-bold text-white uppercase" href={org.instagram} target="_blank" rel="noreferrer">Join Now</a>
+            <p>Interested in joining AIIF? Choose a role and ask about openings in your city.</p>
+            <Link className="inline-block bg-signal px-6 py-2 text-sm font-bold text-white uppercase hover:bg-navy" href="/join-now">Join Now</Link>
           </div>
           <img src={images.trainingTeam} alt="AIIF training team" loading="lazy" />
         </section>

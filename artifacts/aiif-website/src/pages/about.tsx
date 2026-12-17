@@ -1,5 +1,5 @@
 import { Eye, GraduationCap, Handshake, Plus, Search, ShieldCheck } from "lucide-react";
-import { CtaBand, PageHero, Reveal, useSeo } from "@/components/site";
+import { CTA, CtaBand, PageHero, Reveal, useSeo } from "@/components/site";
 import { images, org, organizationSchema, pages } from "@/data/site";
 
 const methodology = [
@@ -97,7 +97,7 @@ export default function About() {
             <p className="text-sm font-semibold text-red-200">Careers at AIIF</p>
             <h2 className="mt-5 max-w-xl text-4xl font-semibold leading-tight md:text-5xl">Join a team built on discipline and responsibility.</h2>
             <p className="mt-6 max-w-xl text-lg leading-7 text-white/75">AIIF recruits security and support professionals for client sites. Opening details, eligibility and joining instructions are shared through the company&apos;s official public channel.</p>
-            <a href={org.instagram} target="_blank" rel="noreferrer" className="mt-8 inline-flex min-h-12 items-center justify-center bg-signal px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#96262b]" data-testid="link-careers-instagram">View Current Updates</a>
+            <div className="mt-8"><CTA href="/join-now" testId="link-careers">Join Now</CTA></div>
           </Reveal>
         </div>
       </section>

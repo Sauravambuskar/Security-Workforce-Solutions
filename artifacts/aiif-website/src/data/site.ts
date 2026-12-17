@@ -220,11 +220,12 @@ export const industries: Industry[] = [
 ];
 
 /* ---------- Page meta ---------- */
-export const pages: Record<"home" | "about" | "services" | "industries" | "contact", PageMeta> = {
+export const pages: Record<"home" | "about" | "services" | "industries" | "join" | "contact", PageMeta> = {
   home: { path: "/", title: "AIIF | Trained Guards, Smart Surveillance & Workforce Services in India", description: "Alliance International Integrated Force Pvt Ltd provides trained security guards, smart surveillance, investigation, staffing, payroll and training with 24/7 support." },
   about: { path: "/about", title: "About AIIF | Alliance International Integrated Force Pvt Ltd", description: "Who we are: an Indian security, investigation and education company built on discipline, training and round-the-clock support." },
   services: { path: "/services", title: "Services | Security, Surveillance, Investigation, Staffing & Payroll | AIIF", description: "Explore AIIF services: manned guarding, smart surveillance, investigation, staffing and manpower, payroll management and security training." },
   industries: { path: "/industries", title: "Industries We Serve | AIIF Security & Workforce", description: "How AIIF supports corporate offices, residential societies, factories, hospitals, campuses and retail with security and manpower." },
+  join: { path: "/join-now", title: "Join AIIF | Careers in Security and Facility Services", description: "Explore roles with AIIF and ask about openings, eligibility and joining instructions in your city." },
   contact: { path: "/contact", title: "Contact AIIF | Request a Security or Manpower Proposal", description: "Send an enquiry to AIIF about guarding, surveillance, investigation, staffing, payroll or training requirements." },
 };
 
